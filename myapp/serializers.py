@@ -23,3 +23,10 @@ class BookRequestSerializer(serializers.ModelSerializer):
         user = self.context['request'].user
         validated_data['user'] = user
         return super().create(validated_data)
+    
+class BookRequestListSerializer(serializers.ModelSerializer):
+    book = BookSerializer()
+    class Meta:
+        model = BookRequest
+        fields = ['id', 'book', 'start_date', 'end_date', 'status']
+        read_only_fields = ['status', 'user']
