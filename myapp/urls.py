@@ -1,6 +1,8 @@
 from django.urls import path
 from . import views
 
+print('hello this is url page this is test comment')
+
 urlpatterns = [
 
     path('user/register/', views.register_user, name='register_user'),
